@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola CP Vôlei | Vôlei em Belém do Pará</title>
+    <meta name="description" content="Escola CP Vôlei em Belém do Pará. Turmas para adultos, iniciantes e Kids no Ginásio do Colégio Santo Antônio. Marque sua aula experimental gratuita.">
+    <meta name="keywords" content="Escola de vôlei em Belém, Vôlei em Belém, Escola CP Vôlei, Vôlei para adultos, Vôlei Kids, Vôlei para iniciantes">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Escola CP Vôlei | Vôlei em Belém do Pará">
+    <meta property="og:description" content="Aprenda, evolua e faça parte do time. Turmas Adultos, Iniciantes e Kids. Agende sua aula experimental grátis!">
+    <meta property="og:image" content="logo-cp.jpg">
+
+    <!-- Google Fonts: Bebas Neue & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#080808',
+                            dark: '#111111',
+                            card: '#181818',
+                            cardHover: '#222222',
+                            red: '#E21B23',
+                            redDark: '#A80F16',
+                            gray: '#F2F2F2',
+                            grayMuted: '#999999'
+                        }
+                    },
+                    fontFamily: {
+                        bebas: ['"Bebas Neue"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #080808;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-bebas {
+            font-family: 'Bebas Neue', cursive, sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        /* Red Accent Text Glow */
+        .glow-red {
+            text-shadow: 0 0 20px rgba(226, 27, 35, 0.4);
+        }
+
+        /* Subtle Noise Overlay for Texture */
+        .bg-texture {
+            background-image: radial-gradient(rgba(226, 27, 35, 0.12) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Red Line Accent */
+        .red-line-bottom {
+            position: relative;
+        }
+        .red-line-bottom::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: #E21B23;
+            border-radius: 2px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222222;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E21B23;
+        }
+
+        /* Pulse Subtle Animation for Floating Button */
+        @keyframes subtlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-pulse-subtle {
+            animation: subtlePulse 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- HEADER -->
+    <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-brand-black/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#inicio" class="flex items-center gap-3 group">
+                <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-brand-red p-0.5 bg-brand-dark transition-transform group-hover:scale-105">
+                    <img src="logo-cp.jpg" alt="Logo Escola CP Vôlei" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/100x100/111111/E21B23?text=CP+VOLEI';">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bebas text-2xl tracking-wider text-white group-hover:text-brand-red transition-colors">ESCOLA CP VÔLEI</span>
+                    <span class="text-[10px] text-brand-grayMuted uppercase tracking-widest font-semibold -mt-1">Belém • Pará</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu Navigation -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+                <a href="#inicio" class="text-white hover:text-brand-red transition-colors py-1">Início</a>
+                <a href="#escola" class="text-brand-grayMuted hover:text-white transition-colors py-1">A Escola</a>
+                <a href="#turmas" class="text-brand-grayMuted hover:text-white transition-colors py-1">Turmas</a>
+                <a href="#localizacao" class="text-brand-grayMuted hover:text-white transition-colors py-1">Localização</a>
+                <a href="#faq" class="text-brand-grayMuted hover:text-white transition-colors py-1">FAQ</a>
+            </nav>
+
+            <!-- Desktop Header CTA Button -->
+            <div class="hidden md:block">
+                <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20CP%20V%C3%B4lei%20e%20gostaria%20de%20marcar%20minha%20aula%20experimental%20gratuita.%20Gostaria%20de%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center bg-brand-red hover:bg-brand-redDark text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-md transition-all shadow-lg hover:shadow-brand-red/30 transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-lg mr-2"></i>
+                    AULA EXPERIMENTAL GRÁTIS
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobileMenuBtn" aria-label="Abrir Menu" class="md:hidden text-white hover:text-brand-red focus:outline-none p-2">
+                <i class="fa-solid fa-bars text-2xl" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brand-dark border-b border-white/10 px-6 py-6 space-y-4">
+            <a href="#inicio" class="mobile-nav-link block text-lg font-semibold text-white hover:text-brand-red py-2 border-b border-white/5">Início</a>
+            <a href="#escola" class="mobile-nav-link block text-lg font-semibold text-brand-grayMuted hover:text-white py-2 border-b border-white/5">A Escola</a>
+            <a href="#turmas" class="mobile-nav-link block text-lg font-semibold text-brand-grayMuted hover:text-white py-2 border-b border-white/5">Turmas</a>
+            <a href="#localizacao" class="mobile-nav-link block text-lg font-semibold text-brand-grayMuted hover:text-white py-2 border-b border-white/5">Localização</a>
+            <a href="#faq" class="mobile-nav-link block text-lg font-semibold text-brand-grayMuted hover:text-white py-2 border-b border-white/5">FAQ</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20CP%20V%C3%B4lei%20e%20gostaria%20de%20marcar%20minha%20aula%20experimental%20gratuita.%20Gostaria%20de%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center bg-brand-red hover:bg-brand-redDark text-white font-bold text-sm uppercase tracking-wider py-3.5 rounded-md transition-colors shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-lg mr-2"></i>
+                    AULA EXPERIMENTAL GRÁTIS
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-brand-black">
+        <!-- Background Volleyball Photography with Dark Red Vignette -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=1920&auto=format&fit=crop" 
+                 alt="Atletas jogando vôlei na quadra" 
+                 class="w-full h-full object-cover object-center opacity-30 transform scale-105 transition-transform duration-10000 hover:scale-100">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-black via-brand-black/70 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-12">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-8 space-y-6 text-left">
+                    <!-- Location Badge Header -->
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-white">
+                        <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
+                        <i class="fa-solid fa-location-dot text-brand-red"></i>
+                        <span>Ginásio do Colégio Santo Antônio • Belém/PA</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="font-bebas text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-[0.88] tracking-wider text-white uppercase">
+                        DESISTA DE <br>
+                        <span class="text-brand-red glow-red">DESISTIR.</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-lg sm:text-xl text-brand-gray font-normal max-w-2xl leading-relaxed">
+                        Treine vôlei, evolua suas habilidades técnicas e táticas e faça parte do time da <strong class="text-white">Escola CP Vôlei</strong> em Belém.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20CP%20V%C3%B4lei%20e%20gostaria%20de%20marcar%20minha%20aula%20experimental%20gratuita.%20Gostaria%20de%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center bg-brand-red hover:bg-brand-redDark text-white font-extrabold text-sm sm:text-base tracking-wider uppercase px-8 py-4 rounded-md transition-all duration-300 shadow-xl shadow-brand-red/20 transform hover:-translate-y-1">
+                            <i class="fa-brands fa-whatsapp text-xl mr-3"></i>
+                            MARCAR AULA EXPERIMENTAL GRÁTIS
+                        </a>
+
+                        <a href="#turmas" 
+                           class="inline-flex items-center justify-center bg-brand-card hover:bg-brand-cardHover border border-white/20 text-white font-bold text-sm tracking-wider uppercase px-8 py-4 rounded-md transition-all hover:border-brand-red">
+                            CONHECER AS TURMAS
+                            <i class="fa-solid fa-arrow-down-long ml-2 text-brand-red"></i>
+                        </a>
+                    </div>
+
+                    <!-- Micro info badge -->
+                    <div class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 text-xs text-brand-grayMuted">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-brand-red"></i>
+                            <span>Aulas para Adultos, Iniciantes e Kids</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-brand-red"></i>
+                            <span>Quadra coberta e estruturada</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-brand-red"></i>
+                            <span>Ambiente motivador</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic Card / Logo Feature -->
+                <div class="lg:col-span-4 hidden lg:flex justify-end">
+                    <div class="relative bg-gradient-to-b from-brand-dark to-brand-card border border-white/10 p-8 rounded-2xl max-w-sm text-center shadow-2xl overflow-hidden group">
+                        <div class="absolute -top-12 -right-12 w-40 h-40 bg-brand-red/20 rounded-full blur-3xl"></div>
+                        <div class="relative z-10 space-y-6">
+                            <div class="w-32 h-32 mx-auto rounded-full border-4 border-brand-red/30 p-1 bg-brand-black shadow-inner">
+                                <img src="logo-cp.jpg" alt="Escola CP Vôlei Emblem" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/200x200/111111/E21B23?text=CP+VOLEI';">
+                            </div>
+                            <div>
+                                <h3 class="font-bebas text-3xl text-white">ESCOLA CP VÔLEI</h3>
+                                <p class="text-xs text-brand-red uppercase tracking-widest font-bold">"Desistir não é uma opção!"</p>
+                            </div>
+                            <p class="text-xs text-brand-grayMuted leading-relaxed">
+                                Treinamento esportivo de alta energia em Belém do Pará. Onde a disciplina encontra a paixão pelo jogo.
+                            </p>
+                            <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20a%20Escola%20CP%20V%C3%B4lei." 
+                               target="_blank" 
+                               class="block w-full py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-md text-xs font-semibold uppercase text-white transition-colors">
+                                Falar pelo WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO "VÔLEI PARA TODOS" -->
+    <section id="turmas" class="py-24 bg-brand-dark relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-16">
+                <div class="inline-flex items-center gap-2 text-brand-red font-bold text-xs uppercase tracking-widest mb-3">
+                    <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+                    <span>Modalidades & Horários</span>
+                </div>
+                <h2 class="font-bebas text-4xl sm:text-5xl md:text-6xl text-white tracking-wide uppercase">
+                    ENCONTRE SEU LUGAR NA <span class="text-brand-red">QUADRA.</span>
+                </h2>
+                <p class="mt-4 text-brand-gray text-base sm:text-lg leading-relaxed">
+                    A Escola CP Vôlei oferece treinamentos para diferentes níveis e idades, criando um ambiente ideal para quem está começando do zero, para quem quer evoluir suas jogadas ou para quem ama a energia do esporte.
+                </p>
+            </div>
+
+            <!-- Categories Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Category 1: Iniciantes -->
+                <div class="group bg-brand-card hover:bg-brand-cardHover border border-white/10 hover:border-brand-red/50 rounded-xl overflow-hidden transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1592656094267-764a45160876?q=80&w=800&auto=format&fit=crop" 
+                                 alt="Vôlei Iniciantes" 
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 bg-brand-red text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded">
+                                Fundamentos & Base
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h3 class="font-bebas text-3xl text-white group-hover:text-brand-red transition-colors">INICIANTES</h3>
+                            <p class="text-brand-grayMuted text-sm leading-relaxed">
+                                Para quem quer começar no vôlei do zero e desenvolver os fundamentos técnicos como toque, manchete, saque e posicionamento básico em quadra.
+                            </p>
+                            <ul class="space-y-2 text-xs text-brand-gray pt-2">
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-brand-red"></i>
+                                    <span>Aprendizado gradual e sem pressão</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-brand-red"></i>
+                                    <span>Correção constante de postura e movimento</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-brand-red"></i>
+                                    <span>Integração total com a turma</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Tenho%20interesse%20na%20turma%20de%20INICIANTES%20da%20Escola%20CP%20V%C3%B4lei.%20Gostaria%20de%20agendar%20uma%20aula%20experimental." 
+                           target="_blank" 
+                           class="w-full flex items-center justify-center bg-white/10 hover:bg-brand-red text-white font-bold text-xs uppercase tracking-wider py-3 rounded-md transition-all">
+                            Agendar para Iniciante
+                            <i class="fa-solid fa-chevron-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Category 2: Adultos -->
+                <div class="group bg-brand-card hover:bg-brand-cardHover border border-brand-red/30 hover:border-brand-red rounded-xl overflow-hidden transition-all duration-300 flex flex-col justify-between shadow-lg shadow-brand-red/5">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?q=80&w=800&auto=format&fit=crop" 
+                                 alt="Vôlei Adultos" 
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 bg-brand-red text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded">
+                                Performance & Ritmo
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h3 class="font-bebas text-3xl text-white group-hover:text-brand-red transition-colors">ADULTOS</h3>
+                            <p class="text-brand-grayMuted text-sm leading-relaxed">
+                                Treinamentos focados em adultos que buscam praticar um esporte dinâmico, evoluir a técnica, queimar calorias e se desafiar dentro de quadra.
+                            </p>
+                            <ul class="space-y-2 text-xs text-brand-gray pt-2">
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-brand-red"></i>
+                                    <span>Melhora do condicionamento e agilidade</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-brand-red"></i>
+                                    <span>Treino tático de ataque, bloqueio e defesa</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-brand-red"></i>
+                                    <span>Comunidade ativa e integradora</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Tenho%20interesse%20na%20turma%20de%20ADULTOS%20da%20Escola%20CP%20V%C3%B4lei.%20Gostaria%20de%20agendar%20uma%20aula%20experimental." 
+                           target="_blank" 
+                           class="w-full flex items-center justify-center bg-brand-red hover:bg-brand-redDark text-white font-bold text-xs uppercase tracking-wider py-3 rounded-md transition-all">
+                            Agendar para Adulto
+                            <i class="fa-solid fa-chevron-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Category 3: Kids -->
+                <div class="group bg-brand-card hover:bg-brand-cardHover border border-white/10 hover:border-brand-red/50 rounded-xl overflow-hidden transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?q=80&w=800&auto=format&fit=crop" 
+                                 alt="Vôlei Kids" 
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 bg-brand-red text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded">
+                                Formação & Disciplina
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h3 class="font-bebas text-3xl text-white group-hover:text-brand-red transition-colors">KIDS</h3>
+                            <p class="text-brand-grayMuted text-sm leading-relaxed">
+                                Uma experiência esportiva saudável e formativa para crianças, estimulando coordenação motora, disciplina, respeito e trabalho em equipe.
+                            </p>
+                            <ul class="space-y-2 text-xs text-brand-gray pt-2">
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-brand-red"></i>
+                                    <span>Desenvolvimento motor e cognitivo</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-brand-red"></i>
+                                    <span>Estímulo ao trabalho em grupo</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-brand-red"></i>
+                                    <span>Metodologia recreativa e educativa</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Tenho%20interesse%20na%20turma%20KIDS%20da%20Escola%20CP%20V%C3%B4lei.%20Gostaria%20de%20agendar%20uma%20aula%20experimental." 
+                           target="_blank" 
+                           class="w-full flex items-center justify-center bg-white/10 hover:bg-brand-red text-white font-bold text-xs uppercase tracking-wider py-3 rounded-md transition-all">
+                            Agendar para Kids
+                            <i class="fa-solid fa-chevron-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE DIFERENCIAIS -->
+    <section id="escola" class="py-24 bg-brand-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-2 text-brand-red font-bold text-xs uppercase tracking-widest mb-3">
+                    <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+                    <span>Pilares da Escola</span>
+                </div>
+                <h2 class="font-bebas text-4xl sm:text-5xl md:text-6xl text-white tracking-wide uppercase">
+                    MAIS QUE TREINO. <span class="text-brand-red">É EVOLUÇÃO.</span>
+                </h2>
+                <p class="text-brand-grayMuted text-base sm:text-lg mt-2">
+                    Na Escola CP Vôlei, cada treino é uma oportunidade para superar seus próprios limites e sentir o ritmo do jogo.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Diferencial 1 -->
+                <div class="bg-brand-card p-8 rounded-xl border border-white/5 hover:border-brand-red/40 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-2xl mb-6">
+                        🏐
+                    </div>
+                    <h3 class="font-bebas text-2xl text-white mb-2">APRENDIZADO</h3>
+                    <p class="text-brand-grayMuted text-sm leading-relaxed">
+                        Foco no desenvolvimento dos fundamentos técnicos e evolução contínua das jogadas em quadra.
+                    </p>
+                </div>
+
+                <!-- Diferencial 2 -->
+                <div class="bg-brand-card p-8 rounded-xl border border-white/5 hover:border-brand-red/40 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-2xl mb-6">
+                        🔥
+                    </div>
+                    <h3 class="font-bebas text-2xl text-white mb-2">SUPERAÇÃO</h3>
+                    <p class="text-brand-grayMuted text-sm leading-relaxed">
+                        Desafie seus limites a cada treino com alta intensidade e foco na determinação pessoal.
+                    </p>
+                </div>
+
+                <!-- Diferencial 3 -->
+                <div class="bg-brand-card p-8 rounded-xl border border-white/5 hover:border-brand-red/40 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-2xl mb-6">
+                        🤝
+                    </div>
+                    <h3 class="font-bebas text-2xl text-white mb-2">EQUIPE</h3>
+                    <p class="text-brand-grayMuted text-sm leading-relaxed">
+                        Aprenda a jogar junto, competir com lealdade e construir amizades dentro e fora das quadras.
+                    </p>
+                </div>
+
+                <!-- Diferencial 4 -->
+                <div class="bg-brand-card p-8 rounded-xl border border-white/5 hover:border-brand-red/40 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-2xl mb-6">
+                        ⚡
+                    </div>
+                    <h3 class="font-bebas text-2xl text-white mb-2">ENERGIA</h3>
+                    <p class="text-brand-grayMuted text-sm leading-relaxed">
+                        Treinos dinâmicos, cheios de movimento e em um ambiente extremamente motivador.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE IMPACTO / COACH PAMPLONA & MARCA -->
+    <section class="py-20 bg-gradient-to-r from-brand-black via-brand-dark to-brand-black relative border-y border-white/10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coach Image -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group max-w-sm w-full">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-brand-red to-brand-redDark rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+                        <div class="relative bg-brand-black rounded-2xl overflow-hidden border border-white/10">
+                            <img src="coachpamplona.jpg" alt="Coach Pamplona - Escola CP Vôlei" class="w-full h-auto object-cover" onerror="this.onerror=null; this.src='https://placehold.co/500x650/111111/FFFFFF?text=Coach+Pamplona';">
+                            <div class="absolute bottom-0 inset-x-0 p-6 bg-gradient-to-t from-brand-black via-brand-black/90 to-transparent">
+                                <span class="text-brand-red text-xs font-extrabold uppercase tracking-widest">Liderança & Paixão</span>
+                                <h3 class="font-bebas text-3xl text-white">COACH PAMPLONA</h3>
+                                <p class="text-xs text-brand-grayMuted">Escola CP Vôlei • Belém/PA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brand Campaign Phrase -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-brand-red text-xs font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-volleyball"></i>
+                        <span>Filosofia CP Vôlei</span>
+                    </div>
+
+                    <h2 class="font-bebas text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none text-white tracking-wide">
+                        <span class="text-brand-red glow-red">DESISTIR</span> NÃO É UMA OPÇÃO.
+                    </h2>
+
+                    <p class="text-brand-gray text-base sm:text-lg leading-relaxed max-w-xl">
+                        Cada saque, cada recepção e cada bloqueio representam o compromisso de dar o seu melhor. Na Escola CP Vôlei, construímos atletas e apaixonados pelo esporte através de garra e dedicação.
+                    </p>
+
+                    <div class="pt-4">
+                        <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20CP%20V%C3%B4lei%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20treinos." 
+                           target="_blank" 
+                           class="inline-flex items-center justify-center bg-brand-red hover:bg-brand-redDark text-white font-bold text-sm uppercase tracking-wider px-8 py-4 rounded-md transition-all shadow-xl shadow-brand-red/20">
+                            <i class="fa-brands fa-whatsapp text-lg mr-2"></i>
+                            FALAR COM A EQUIPE
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE AULA EXPERIMENTAL (CONVERSÃO MÁXIMA) -->
+    <section id="aula-experimental" class="py-24 bg-brand-dark relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-brand-card via-brand-dark to-brand-card border-2 border-brand-red/40 rounded-2xl p-8 sm:p-12 text-center relative overflow-hidden shadow-2xl">
+                
+                <div class="absolute -top-24 -left-24 w-60 h-60 bg-brand-red/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-24 -right-24 w-60 h-60 bg-brand-red/20 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10 space-y-6">
+                    <span class="bg-brand-red text-white text-xs font-extrabold uppercase px-4 py-1.5 rounded-full tracking-widest inline-block shadow">
+                        🎁 OPORTUNIDADE ESPECIAL
+                    </span>
+
+                    <h2 class="font-bebas text-4xl sm:text-6xl text-white tracking-wide uppercase">
+                        SINTA A EXPERIÊNCIA <span class="text-brand-red">NA QUADRA.</span>
+                    </h2>
+
+                    <p class="text-brand-gray text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                        Sua primeira experiência pode começar agora. Marque uma aula experimental gratuita e venha conhecer a energia da Escola CP Vôlei no Ginásio do Colégio Santo Antônio.
+                    </p>
+
+                    <!-- Direct Class Selection Pill Buttons -->
+                    <div class="pt-4 max-w-lg mx-auto">
+                        <p class="text-xs text-brand-grayMuted mb-3 uppercase tracking-wider font-semibold">Selecione sua modalidade de interesse:</p>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="setTurma('Adultos')" id="btn-adulto" class="turma-btn bg-brand-red text-white py-2 px-3 rounded text-xs font-bold transition-all border border-brand-red">Adultos</button>
+                            <button onclick="setTurma('Iniciantes')" id="btn-iniciante" class="turma-btn bg-white/10 hover:bg-white/20 text-white py-2 px-3 rounded text-xs font-bold transition-all border border-white/10">Iniciantes</button>
+                            <button onclick="setTurma('Kids')" id="btn-kids" class="turma-btn bg-white/10 hover:bg-white/20 text-white py-2 px-3 rounded text-xs font-bold transition-all border border-white/10">Kids</button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic WhatsApp CTA Button -->
+                    <div class="pt-4">
+                        <a id="cta-dynamic-whatsapp" 
+                           href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20CP%20V%C3%B4lei%20e%20gostaria%20de%20marcar%20minha%20aula%20experimental%20gratuita%20para%20a%20turma%20de%20Adultos.%20Gostaria%20de%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center bg-brand-red hover:bg-brand-redDark text-white font-extrabold text-lg uppercase tracking-wider px-10 py-5 rounded-lg transition-all duration-300 shadow-2xl shadow-brand-red/30 transform hover:scale-105">
+                            <i class="fa-brands fa-whatsapp text-2xl mr-3"></i>
+                            QUERO MINHA AULA GRATUITA
+                        </a>
+                    </div>
+
+                    <p class="text-xs text-brand-grayMuted tracking-wider">
+                        <i class="fa-solid fa-clock mr-1 text-brand-red"></i> Consulte os horários disponíveis pelo WhatsApp.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section id="localizacao" class="py-24 bg-brand-black relative border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-brand-red font-bold text-xs uppercase tracking-widest">
+                        <i class="fa-solid fa-map-pin"></i>
+                        <span>Onde Treinamos</span>
+                    </div>
+
+                    <h2 class="font-bebas text-4xl sm:text-6xl text-white tracking-wide uppercase">
+                        NOS ENCONTRE <span class="text-brand-red">NA QUADRA.</span>
+                    </h2>
+
+                    <div class="space-y-4 bg-brand-card p-6 rounded-xl border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base">Ginásio do Colégio Santo Antônio</h3>
+                                <p class="text-sm text-brand-grayMuted">Av. Assis de Vasconcelos, S/N - Campina</p>
+                                <p class="text-sm text-brand-grayMuted">Belém — Pará, 66010-010</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 pt-4 border-t border-white/5">
+                            <div class="w-10 h-10 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base">Atendimento & Dúvidas</h3>
+                                <p class="text-sm text-brand-grayMuted">+55 91 99220-0880</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="https://maps.google.com/?cid=12139907997611386670" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center w-full bg-white/10 hover:bg-brand-red text-white font-bold text-sm uppercase tracking-wider py-4 rounded-md transition-all">
+                            <i class="fa-solid fa-route mr-2"></i>
+                            COMO CHEGAR (ABRIR MAPS)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Google Maps Container -->
+                <div class="lg:col-span-7">
+                    <div class="bg-brand-card border border-white/10 rounded-2xl overflow-hidden shadow-2xl h-[400px] relative">
+                        <iframe 
+                            title="Mapa Colégio Santo Antônio Belém"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.5288102377395!2d-48.49755492418579!3d-1.458284798528036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a48e95f76d7437%3A0xa8b93f00f08ce7ce!2sCol%C3%A9gio%20Santo%20Ant%C3%B4nio!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                            class="w-full h-full border-0 grayscale opacity-85 hover:grayscale-0 transition-all duration-500" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM SECTION -->
+    <section class="py-20 bg-brand-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-brand-red font-bold text-xs uppercase tracking-widest mb-2">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>Redes Sociais</span>
+                    </div>
+                    <h2 class="font-bebas text-4xl sm:text-5xl text-white tracking-wide uppercase">
+                        VIVA O CP VÔLEI TAMBÉM <span class="text-brand-red">FORA DA QUADRA.</span>
+                    </h2>
+                    <p class="text-brand-grayMuted text-sm mt-1">
+                        Acompanhe treinos, momentos, novidades e tudo o que acontece na Escola CP Vôlei.
+                    </p>
+                </div>
+
+                <a href="https://www.instagram.com/escolacpvolei/" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center bg-brand-card hover:bg-brand-red border border-white/20 text-white font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-md transition-all shrink-0">
+                    <i class="fa-brands fa-instagram text-lg mr-2"></i>
+                    SEGUIR @ESCOLACPVOLEI
+                </a>
+            </div>
+
+            <!-- Instagram Visual Feed Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <a href="https://www.instagram.com/escolacpvolei/" target="_blank" class="group relative aspect-square rounded-lg overflow-hidden bg-brand-card">
+                    <img src="https://images.unsplash.com/photo-1592656094267-764a45160876?q=80&w=400&auto=format&fit=crop" alt="Instagram Post 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-brand-red/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/escolacpvolei/" target="_blank" class="group relative aspect-square rounded-lg overflow-hidden bg-brand-card">
+                    <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=400&auto=format&fit=crop" alt="Instagram Post 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-brand-red/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/escolacpvolei/" target="_blank" class="group relative aspect-square rounded-lg overflow-hidden bg-brand-card">
+                    <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?q=80&w=400&auto=format&fit=crop" alt="Instagram Post 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-brand-red/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/escolacpvolei/" target="_blank" class="group relative aspect-square rounded-lg overflow-hidden bg-brand-card">
+                    <img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?q=80&w=400&auto=format&fit=crop" alt="Instagram Post 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-brand-red/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-24 bg-brand-black relative border-t border-white/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 text-brand-red font-bold text-xs uppercase tracking-widest mb-3">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Dúvidas Frequentes</span>
+                </div>
+                <h2 class="font-bebas text-4xl sm:text-5xl text-white tracking-wide uppercase">
+                    PERGUNTAS <span class="text-brand-red">FREQUENTES</span>
+                </h2>
+            </div>
+
+            <!-- Accordion Container -->
+            <div class="space-y-4">
+                
+                <!-- Q1 -->
+                <div class="bg-brand-card border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full text-left p-6 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-white text-base sm:text-lg">Quem pode participar da Escola CP Vôlei?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-plus text-brand-red text-lg transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-6 pb-6 text-brand-grayMuted text-sm leading-relaxed border-t border-white/5 pt-4">
+                        A escola possui turmas estruturadas para adultos, iniciantes e para o público Kids. Qualquer pessoa com vontade de treinar e evoluir é muito bem-vinda!
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-brand-card border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full text-left p-6 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-white text-base sm:text-lg">Onde acontecem os treinos?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-plus text-brand-red text-lg transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-6 pb-6 text-brand-grayMuted text-sm leading-relaxed border-t border-white/5 pt-4">
+                        Os treinos acontecem no Ginásio do Colégio Santo Antônio, localizado em Belém — Pará.
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-brand-card border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full text-left p-6 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-white text-base sm:text-lg">Posso fazer uma aula experimental?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-plus text-brand-red text-lg transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-6 pb-6 text-brand-grayMuted text-sm leading-relaxed border-t border-white/5 pt-4">
+                        Sim! A Escola CP Vôlei disponibiliza a possibilidade de agendamento de aula experimental gratuita para você conhecer a estrutura e o ritmo dos treinos.
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-brand-card border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full text-left p-6 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-white text-base sm:text-lg">Como faço para saber os horários?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-plus text-brand-red text-lg transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-ans-4" class="hidden px-6 pb-6 text-brand-grayMuted text-sm leading-relaxed border-t border-white/5 pt-4">
+                        Entre em contato diretamente pelo nosso WhatsApp oficial para consultar os horários atualizados e a disponibilidade de vagas para cada turma.
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-brand-card border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(5)" class="w-full text-left p-6 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-white text-base sm:text-lg">Como entrar em contato?</span>
+                        <i id="faq-icon-5" class="fa-solid fa-plus text-brand-red text-lg transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-ans-5" class="hidden px-6 pb-6 text-brand-grayMuted text-sm leading-relaxed border-t border-white/5 pt-4">
+                        Pelo WhatsApp oficial da Escola CP Vôlei no número <strong>+55 91 99220-0880</strong> ou clicando nos botões de contato nesta página.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-20 bg-gradient-to-br from-brand-red via-brand-redDark to-brand-black text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+            <h2 class="font-bebas text-5xl sm:text-7xl tracking-wider uppercase">
+                PRONTO PARA ENTRAR EM QUADRA?
+            </h2>
+            <p class="text-base sm:text-xl text-white/90 max-w-2xl mx-auto">
+                Sua próxima evolução começa com o primeiro treino. Agende sua aula experimental gratuita.
+            </p>
+            <div class="pt-4">
+                <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20CP%20V%C3%B4lei%20e%20gostaria%20de%20marcar%20minha%20aula%20experimental%20gratuita.%20Gostaria%20de%20saber%20os%20hor%C3%A1rios%20dispon%C3%ADveis." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center bg-brand-black hover:bg-white hover:text-brand-black text-white font-extrabold text-sm sm:text-base uppercase tracking-wider px-10 py-5 rounded-md transition-all shadow-2xl transform hover:scale-105">
+                    <i class="fa-brands fa-whatsapp text-2xl mr-3 text-brand-red"></i>
+                    MARCAR AULA EXPERIMENTAL GRATUITA
+                </a>
+            </div>
+            <div class="text-xs text-white/70 uppercase tracking-widest pt-2">
+                📍 Ginásio do Colégio Santo Antônio — Belém/PA
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-black text-brand-grayMuted py-16 border-t border-white/10 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Col 1: Brand -->
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <img src="logo-cp.jpg" alt="Logo Escola CP Vôlei" class="w-10 h-10 rounded-full border border-brand-red" onerror="this.onerror=null; this.src='https://placehold.co/100x100/111111/E21B23?text=CP';">
+                        <span class="font-bebas text-2xl text-white tracking-wider">ESCOLA CP VÔLEI</span>
+                    </div>
+                    <p class="text-brand-grayMuted leading-relaxed">
+                        Ginásio do Colégio Santo Antônio<br>
+                        Belém — Pará
+                    </p>
+                    <p class="text-brand-red font-semibold italic">"Desistir não é uma opção!"</p>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold uppercase tracking-wider text-xs">Navegação</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#escola" class="hover:text-white transition-colors">A Escola</a></li>
+                        <li><a href="#turmas" class="hover:text-white transition-colors">Turmas</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold uppercase tracking-wider text-xs">Contato</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="https://wa.me/5591992200880" target="_blank" class="hover:text-white transition-colors flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-brand-red"></i>
+                                +55 91 99220-0880
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/escolacpvolei/" target="_blank" class="hover:text-white transition-colors flex items-center gap-2">
+                                <i class="fa-brands fa-instagram text-brand-red"></i>
+                                @escolacpvolei
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Location info -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold uppercase tracking-wider text-xs">Local dos Treinos</h4>
+                    <p class="text-brand-grayMuted leading-relaxed">
+                        Av. Assis de Vasconcelos, S/N - Campina<br>
+                        Belém - PA, 66010-010
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-brand-grayMuted">
+                <p>© 2026 Escola CP Vôlei. Todos os direitos reservados.</p>
+                <p class="text-[11px]">Desenvolvido com foco em alta performance e conversão.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE STICKY FLOATING CTA BAR -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-brand-black/95 backdrop-blur-lg border-t border-white/10 shadow-2xl">
+        <a href="https://wa.me/5591992200880?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Escola%20CP%20V%C3%B4lei%20e%20gostaria%20de%20marcar%20minha%20aula%20experimental%20gratuita." 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="w-full flex items-center justify-center bg-brand-red active:bg-brand-redDark text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-lg shadow-lg animate-pulse-subtle">
+            <i class="fa-brands fa-whatsapp text-lg mr-2"></i>
+            🏐 MARCAR AULA GRATUITA
+        </a>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            } else {
+                menuIcon.className = 'fa-solid fa-xmark text-2xl';
+            }
+        });
+
+        // Close Mobile Menu on Nav Click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            });
+        });
+
+        // FAQ Toggle Accordion Function
+        function toggleFaq(id) {
+            const ans = document.getElementById(`faq-ans-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+
+            if (ans.classList.contains('hidden')) {
+                // Hide all
+                for (let i = 1; i <= 5; i++) {
+                    const el = document.getElementById(`faq-ans-${i}`);
+                    const ic = document.getElementById(`faq-icon-${i}`);
+                    if (el) el.classList.add('hidden');
+                    if (ic) ic.className = 'fa-solid fa-plus text-brand-red text-lg transition-transform duration-300';
+                }
+                // Show clicked
+                ans.classList.remove('hidden');
+                icon.className = 'fa-solid fa-minus text-brand-red text-lg transition-transform duration-300';
+            } else {
+                ans.classList.add('hidden');
+                icon.className = 'fa-solid fa-plus text-brand-red text-lg transition-transform duration-300';
+            }
+        }
+
+        // Dynamic WhatsApp Selector in Experimental Class Section
+        function setTurma(modalidade) {
+            const cta = document.getElementById('cta-dynamic-whatsapp');
+            const btns = document.querySelectorAll('.turma-btn');
+
+            btns.forEach(btn => {
+                btn.className = 'turma-btn bg-white/10 hover:bg-white/20 text-white py-2 px-3 rounded text-xs font-bold transition-all border border-white/10';
+            });
+
+            if (modalidade === 'Adultos') {
+                document.getElementById('btn-adulto').className = 'turma-btn bg-brand-red text-white py-2 px-3 rounded text-xs font-bold transition-all border border-brand-red';
+            } else if (modalidade === 'Iniciantes') {
+                document.getElementById('btn-iniciante').className = 'turma-btn bg-brand-red text-white py-2 px-3 rounded text-xs font-bold transition-all border border-brand-red';
+            } else if (modalidade === 'Kids') {
+                document.getElementById('btn-kids').className = 'turma-btn bg-brand-red text-white py-2 px-3 rounded text-xs font-bold transition-all border border-brand-red';
+            }
+
+            const message = encodeURIComponent(`Olá! Vim pelo site da Escola CP Vôlei e gostaria de marcar minha aula experimental gratuita para a turma de ${modalidade}. Gostaria de saber os horários disponíveis.`);
+            cta.href = `https://wa.me/5591992200880?text=${message}`;
+        }
+    </script>
+</body>
+</html>
