@@ -49,31 +49,54 @@ const schedule=[
   ['Misto 1','6','Sábado','8h30 às 10h'],
   ['Misto 2','6','Sábado','10h às 11h30']
 ];
-let category='';
+const daysOfWeek=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const categoryPhotos={
+  Kids:'assets/kids.webp', Feminino:'assets/feminino.webp',
+  Masculino:'assets/masculino.webp', Misto:'assets/misto.webp',
+  Iniciantes:'assets/ataque.webp'
+};
 const day=one('#day');
+const reset=one('#reset');
+const categories=all('[data-cat]');
+let category='';
+
+function chooseCategory(value){
+  category=value;
+  categories.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===category));
+  const available=schedule.filter(([name])=>name.startsWith(category));
+  const previous=day.value;
+  day.replaceChildren(new Option('Todos os dias',''));
+  daysOfWeek.forEach((label,i)=>{
+    const id=String(i+1);
+    if(available.some(([,days])=>days.includes(id)))day.add(new Option(label,id));
+  });
+  if(category && day.options.length===2)day.selectedIndex=1;
+  else if(category && previous && available.some(([,days])=>days.includes(previous)))day.value=previous;
+  day.disabled=day.options.length===2;
+  render();
+}
 function render(){
   const list=one('#times');
   list.replaceChildren();
-  all('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===category));
   for(const [name,days,week,time] of schedule){
     if(!name.startsWith(category)||!days.includes(day.value))continue;
     const link=document.createElement('a');
+    const photo=categoryPhotos[name.split(' ')[0]];
     link.className='row';
     link.href=whatsapp('Olá, CP Vôlei! Quero agendar uma aula experimental na turma '+name+' ('+week.toLowerCase()+', das '+time+'). Há vagas?');
-    link.innerHTML='<b>'+name+(name==='Kids'?'<small>8 a 13 anos</small>':'')+'</b><span>'+week+'</span><span>'+time+'</span><svg aria-hidden="true"><use href="#wa"/></svg>';
-    link.setAttribute('aria-label',[name,week,time].join(', ')+'. Consultar vagas pelo WhatsApp');
+    link.innerHTML=`<div class="team"><img loading="lazy" src="${photo}" alt=""><b>${name}${name==='Kids'?'<small>8 a 13 anos</small>':''}</b></div>
+      <span>${week}</span><span>${time}</span><svg aria-hidden="true"><use href="#wa"/></svg>`;
+    link.setAttribute('aria-label',[name==='Kids'?'Kids, 8 a 13 anos':name,week,time].join(', ')+'. Consultar vagas pelo WhatsApp');
     list.append(link);
   }
-  one('.empty').hidden=!!list.children.length;
+  const total=list.childElementCount;
+  one('#total').textContent=total===1?'1 turma':total+' turmas';
+  reset.hidden=!category&&!day.value;
 }
-all('[data-cat]').forEach(b=>b.onclick=()=>{
-  category=b.dataset.cat===category?'':b.dataset.cat;
-  if(!b.dataset.cat)day.value='';
-  render();
-});
-one('.empty button').onclick=()=>{one('[data-cat=""]').click();day.focus()};
+categories.forEach(b=>b.onclick=()=>chooseCategory(b.dataset.cat));
+reset.onclick=()=>{chooseCategory('');categories[0].focus({preventScroll:true})};
 day.onchange=render;
-render();
+chooseCategory('');
 
 const prices=[[159,179],[139,159],[179,199],[239,259],[309,329]];
 const frequency=all('.frequencies button');
@@ -91,5 +114,5 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
    if(isIntersecting){target.classList.add('show');observer.unobserve(target)}
  }),{rootMargin:'0px 0px 4% 0px'});
- all('h2, figure, .tiles, .offers, .addresses').forEach(el=>observer.observe(el));
+ all('h2, figure, .offers, .addresses').forEach(el=>observer.observe(el));
 }

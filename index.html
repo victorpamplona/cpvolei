@@ -43,16 +43,27 @@
 </section>
 <div class="ribbon" aria-hidden="true"><div><span>Kids<svg><use href="#ball"/></svg>Feminino<svg><use href="#ball"/></svg>Masculino<svg><use href="#ball"/></svg>Iniciantes<svg><use href="#ball"/></svg>Misto<svg><use href="#ball"/></svg>High Performance<svg><use href="#ball"/></svg>Personal Volleyball<svg><use href="#ball"/></svg></span><span>Kids<svg><use href="#ball"/></svg>Feminino<svg><use href="#ball"/></svg>Masculino<svg><use href="#ball"/></svg>Iniciantes<svg><use href="#ball"/></svg>Misto<svg><use href="#ball"/></svg>High Performance<svg><use href="#ball"/></svg>Personal Volleyball<svg><use href="#ball"/></svg></span><span>Kids<svg><use href="#ball"/></svg>Feminino<svg><use href="#ball"/></svg>Masculino<svg><use href="#ball"/></svg>Iniciantes<svg><use href="#ball"/></svg>Misto<svg><use href="#ball"/></svg>High Performance<svg><use href="#ball"/></svg>Personal Volleyball<svg><use href="#ball"/></svg></span><span>Kids<svg><use href="#ball"/></svg>Feminino<svg><use href="#ball"/></svg>Masculino<svg><use href="#ball"/></svg>Iniciantes<svg><use href="#ball"/></svg>Misto<svg><use href="#ball"/></svg>High Performance<svg><use href="#ball"/></svg>Personal Volleyball<svg><use href="#ball"/></svg></span></div></div>
 <section class="light pad" id="turmas"><div class="wrap">
-<div class="label">Turmas e horários</div><div class="pair"><h2>Qual é a <em>sua turma?</em></h2><p>Escolha uma categoria para filtrar os horários. Toque em uma turma para consultar vagas pelo WhatsApp.</p></div>
-<div class="tiles" role="group" aria-label="Filtrar por categoria">
-<button aria-pressed="false" data-cat="Kids"><img loading="lazy" src="assets/kids.webp" alt=""><span><small>8 a 13 anos</small>Kids</span></button>
-<button aria-pressed="false" data-cat="Feminino"><img loading="lazy" src="assets/feminino.webp" alt=""><span><small>2 turmas</small>Feminino</span></button>
-<button aria-pressed="false" data-cat="Masculino"><img loading="lazy" src="assets/masculino.webp" alt=""><span><small>2 turmas</small>Masculino</span></button>
-<button aria-pressed="false" data-cat="Misto"><img loading="lazy" src="assets/misto.webp" alt=""><span><small>Sábado</small>Misto</span></button>
+<div class="label">Turmas e horários</div>
+<div class="pair"><h2>Qual é a <em>sua turma?</em></h2><p>Selecione uma turma para consultar vagas e agendar a aula experimental pelo WhatsApp.</p></div>
+<div class="schedule-selectors">
+  <div role="group" aria-labelledby="category-title">
+    <span class="filter-title" id="category-title">Categoria</span>
+    <div class="categories">
+      <button aria-pressed="true" data-cat="">Todas</button>
+      <button aria-pressed="false" data-cat="Kids">Kids</button>
+      <button aria-pressed="false" data-cat="Iniciantes">Iniciantes</button>
+      <button aria-pressed="false" data-cat="Feminino">Feminino</button>
+      <button aria-pressed="false" data-cat="Masculino">Masculino</button>
+      <button aria-pressed="false" data-cat="Misto">Misto</button>
+    </div>
+  </div>
+  <label class="day-picker"><span class="filter-title">Dia da semana</span>
+    <select id="day"><option value="">Todos os dias</option></select>
+    <svg aria-hidden="true"><use href="#next"/></svg>
+  </label>
 </div>
-<div class="filters"><button aria-pressed="true" data-cat="">Todas</button><button aria-pressed="false" data-cat="Iniciantes">Iniciantes</button><label><select id="day" aria-label="Filtrar por dia"><option value="">Todos os dias</option><option value="1">Segunda</option><option value="2">Terça</option><option value="3">Quarta</option><option value="4">Quinta</option><option value="5">Sexta</option><option value="6">Sábado</option></select></label></div>
-<div id="times" aria-live="polite"></div>
-<div class="empty" hidden>Sem treinos para essa combinação. <button>Ver todas as turmas</button></div>
+<div class="results-meta"><span id="total" role="status"></span><button hidden id="reset">Limpar filtros</button></div>
+<div id="times"></div>
 <small class="note">Horários de Belém. Imagens de treino ilustrativas.</small>
 </div></section>
 <section class="pad" id="planos"><div class="wrap">
@@ -94,6 +105,10 @@
 <a href="https://wa.me/5591992200880" class="btn primary" data-chat="Olá! Quero agendar uma aula experimental na Escola CP Vôlei."><svg><use href="#wa"/></svg>Agendar aula experimental</a>
 <div class="addresses"><div><b>Ginásio do Colégio Santo Antônio</b><p>Av. Assis de Vasconcelos, s/n<br>Campina, Belém, PA</p><a class="under" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Col%C3%A9gio+Santo+Ant%C3%B4nio+Assis+de+Vasconcelos+Campina+Bel%C3%A9m+PA">Abrir no Google Maps</a></div>
 <div><b>Fale com a escola</b><a href="https://wa.me/5591992200880">(91) 99220-0880</a><a href="mailto:cpvolei.pa@gmail.com">cpvolei.pa@gmail.com</a><a href="https://www.instagram.com/escolacpvolei/" target="_blank" rel="noopener">@escolacpvolei</a></div></div>
-<div class="bottom"><img loading="lazy" width="44" height="50" alt="" src="assets/escudo.webp">Escola CP Vôlei<a href="#inicio">Voltar ao topo</a></div></div></footer>
+<div class="bottom"><img loading="lazy" width="44" height="50" alt="" src="assets/escudo.webp">Escola CP Vôlei<a href="#inicio">Voltar ao topo</a>
+<a class="credit" href="https://vxcreative-lp.vercel.app/pt-brl/" target="_blank" rel="noopener" aria-label="Site por VX Creative">
+<span>Site por</span>
+<svg aria-hidden="true" viewBox="0 0 482 204"><path d="M214 204 402 0H482L294 204Z"/><path d="M249 0H282Q297 0 308 14L460 204H385L271 58 236 18Z"/><path d="M0 0H78L157 105 232 8Q238 0 249 0H282Q297 0 308 14L157 204Z"/></svg>
+<strong>Creative</strong></a></div></div></footer>
 <script src="site.js"></script>
 </body></html>
