@@ -2,7 +2,6 @@
 const one = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const whatsapp = message => 'https://wa.me/5591992200880?text=' + encodeURIComponent(message);
-all('[data-chat]').forEach(link => link.href = whatsapp(link.dataset.chat));
 
 const menu = one('#menu');
 function navigation(open) {
@@ -39,64 +38,15 @@ carousel(one('.hero'), all('.photos img'), (img,active,n)=>{
 });
 carousel(one('.voices'),all('blockquote'),(quote,active)=>quote.hidden=!active);
 
-const schedule=[
-  ['Kids','13','Segunda e quarta','17h às 18h'],
-  ['Feminino 1','13','Segunda e quarta','19h às 20h30'],
-  ['Masculino 1','13','Segunda e quarta','20h30 às 22h'],
-  ['Feminino 2','24','Terça e quinta','19h às 20h30'],
-  ['Masculino 2','24','Terça e quinta','20h30 às 22h'],
-  ['Iniciantes','5','Sexta','19h às 20h30'],
-  ['Misto 1','6','Sábado','8h30 às 10h'],
-  ['Misto 2','6','Sábado','10h às 11h30']
-];
-const daysOfWeek=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-const categoryPhotos={
-  Kids:'assets/kids.webp', Feminino:'assets/feminino.webp',
-  Masculino:'assets/masculino.webp', Misto:'assets/misto.webp',
-  Iniciantes:'assets/ataque.webp'
-};
-const day=one('#day');
-const reset=one('#reset');
 const categories=all('[data-cat]');
-let category='';
-
-function chooseCategory(value){
-  category=value;
-  categories.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===category));
-  const available=schedule.filter(([name])=>name.startsWith(category));
-  const previous=day.value;
-  day.replaceChildren(new Option('Todos os dias',''));
-  daysOfWeek.forEach((label,i)=>{
-    const id=String(i+1);
-    if(available.some(([,days])=>days.includes(id)))day.add(new Option(label,id));
+categories.forEach((button,index)=>button.onclick=()=>{
+  categories.forEach(other=>{
+    const active=other===button;
+    other.setAttribute('aria-pressed',active);
+    document.getElementById(other.getAttribute('aria-controls')).hidden=!active;
   });
-  if(category && day.options.length===2)day.selectedIndex=1;
-  else if(category && previous && available.some(([,days])=>days.includes(previous)))day.value=previous;
-  day.disabled=day.options.length===2;
-  render();
-}
-function render(){
-  const list=one('#times');
-  list.replaceChildren();
-  for(const [name,days,week,time] of schedule){
-    if(!name.startsWith(category)||!days.includes(day.value))continue;
-    const link=document.createElement('a');
-    const photo=categoryPhotos[name.split(' ')[0]];
-    link.className='row';
-    link.href=whatsapp('Olá, CP Vôlei! Quero agendar uma aula experimental na turma '+name+' ('+week.toLowerCase()+', das '+time+'). Há vagas?');
-    link.innerHTML=`<div class="team"><img loading="lazy" src="${photo}" alt=""><b>${name}${name==='Kids'?'<small>8 a 13 anos</small>':''}</b></div>
-      <span>${week}</span><span>${time}</span><svg aria-hidden="true"><use href="#wa"/></svg>`;
-    link.setAttribute('aria-label',[name==='Kids'?'Kids, 8 a 13 anos':name,week,time].join(', ')+'. Consultar vagas pelo WhatsApp');
-    list.append(link);
-  }
-  const total=list.childElementCount;
-  one('#total').textContent=total===1?'1 turma':total+' turmas';
-  reset.hidden=!category&&!day.value;
-}
-categories.forEach(b=>b.onclick=()=>chooseCategory(b.dataset.cat));
-reset.onclick=()=>{chooseCategory('');categories[0].focus({preventScroll:true})};
-day.onchange=render;
-chooseCategory('');
+  compare([0,1,2,2,1][index]);
+});
 
 const prices=[[159,179],[139,159],[179,199],[239,259],[309,329]];
 const frequency=all('.frequencies button');
@@ -105,14 +55,108 @@ function compare(index){
   all('.offers article').forEach((card,i)=>{
     const cost='R$ '+prices[index][i]+',90';
     card.querySelector('strong').textContent=cost;
-    card.querySelector('a').href=whatsapp('Olá! Tenho interesse no plano '+card.querySelector('h3').textContent+', '+frequency[index].textContent+' por semana, por '+cost+' ao mês. Como faço a matrícula?');
+    card.querySelector('a').href=whatsapp('Olá, CP Vôlei! Tenho interesse no plano '+card.querySelector('h3').textContent+', '+frequency[index].textContent+' por semana, por '+cost+' ao mês. Como faço a matrícula?');
   });
 }
 frequency.forEach((b,i)=>b.onclick=()=>compare(i));
-compare(2);
+compare(0);
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
    if(isIntersecting){target.classList.add('show');observer.unobserve(target)}
  }),{rootMargin:'0px 0px 4% 0px'});
  all('h2, figure, .offers, .addresses').forEach(el=>observer.observe(el));
 }
+
+// The first touch starts when the court enters view. The controls also work without autoplay.
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const court=one('.court'), ball=one('.court video'), shadow=one('.shade');
+const play=one('#play'), phases=all('.phases button'), tips=all('.tips p');
+const progressBar=one('.timeline i'), track=one('.flight'), hit=one('.hit');
+const marks=[0, .36, .7, .85, 1];
+let progress=0, stage=-1, visible=false, playing=!reduced.matches, frame, last;
+function draw(t){
+  const section=t<marks[1]?0:t<marks[2]?1:t<marks[3]?2:3;
+  const u=(t-marks[section])/(marks[section+1]-marks[section]);
+  const v=1-u;
+  // Quadratic flight paths in the 640 x 500 court, with a short bounce towards the viewer.
+  const arc=(a,b,c)=>v*v*a+2*u*v*b+u*u*c;
+  const [x,y,size]=[
+    [arc(96,236,380),arc(278,-8,154),arc(176,121,86)],
+    [arc(380,411,475),arc(154,-25,104),arc(86,62,94)],
+    [arc(475,412,326),arc(104,182,392),arc(94,102,113)],
+    [arc(326,280,320),arc(392,110,236),arc(113,203,356)]
+  ][section];
+  ball.style.transform='translate('+100*x/640+'%,'+100*y/640+'%) translate(-50%,-50%) scale('+size/600+')';
+  shadow.style.transform='translate('+100*x/640+'%,'+100*(section<2?287:287+Math.min((t-.7)/.15,1)*158)/640+'%) translate(-50%,-50%) scale('+size/640+',.025)';
+  progressBar.style.transform='scaleX('+t+')';
+  track.style.strokeDashoffset=1-Math.min(t/.85,1);
+  hit.style.opacity=section===3?1-u:0;
+  hit.setAttribute('r',20+u*90);
+  const next=Math.min(section,2);
+  if(stage!==next){
+    stage=next;
+    phases.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',i===stage);
+      tips[i].hidden=i!==stage;
+    });
+  }
+}
+function tick(now){
+  if(last)progress=Math.min(1,progress+Math.min(now-last,80)/8000);
+  last=now;
+  draw(progress);
+  if(progress===1){playing=false;sync()}
+  else frame=requestAnimationFrame(tick);
+}
+function sync(){
+  cancelAnimationFrame(frame);
+  last=0;
+  play.textContent=playing?'Pausar':progress===1?'Jogar de novo':progress?'Continuar':'Iniciar';
+  if(!playing||!visible||document.hidden){ball.pause();return}
+  ball.muted=true;
+  ball.play().catch(()=>{}); // The poster follows the same path when video playback is restricted.
+  frame=requestAnimationFrame(tick);
+}
+function seek(to,run){
+  progress=to;
+  playing=run;
+  draw(progress);
+  sync();
+}
+play.onclick=()=>seek(progress===1?0:progress,!playing);
+one('#replay').onclick=()=>seek(0,true);
+phases.forEach((button,i)=>button.onclick=()=>seek(marks[i],false));
+reduced.addEventListener('change',()=>{if(reduced.matches)seek(0,false);onScroll()});
+document.addEventListener('visibilitychange',sync);
+draw(0);
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+    visible=entry.intersectionRatio>=.5;
+    sync();
+  },{threshold:[0,.5]}).observe(court);
+}else{visible=true;sync()}
+
+// Let the page scroll normally. Animate only the composited layers in view.
+const photos=one('.photos'), hero=one('.hero'), floor=one('.surface'), stripe=one('.ribbon div');
+let pending=false;
+function onScroll(){
+  if(pending)return;
+  pending=true;
+  requestAnimationFrame(()=>{
+    pending=false;
+    const top=hero.getBoundingClientRect().bottom, rect=court.getBoundingClientRect();
+    const y=reduced.matches?0:Math.max(0,window.scrollY);
+    if(top>-150){
+      photos.style.transform='translateY('+y*.14+'px) scale('+(1+y*.00011)+')';
+      stripe.style.transform='translateX('+(-y*.46)+'px)';
+    }
+    if(rect.top<innerHeight && rect.bottom>0){
+      const arrival=reduced.matches?1:Math.min(1,(innerHeight-rect.top)/rect.height*1.3);
+      floor.style.transform='translateY('+(1-arrival)*90+'px) rotateX('+(1-arrival)*50+'deg)';
+    }
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
+onScroll();
+
