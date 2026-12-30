@@ -249,15 +249,21 @@ footer .wrap{padding-bottom:28px}
 }
 
 /* A short serve reveals the hero without holding up navigation. */
-.serve{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden;background:linear-gradient(112deg,#090909 53%,#e21b23 53% 59%,#080808 59% 60%,#e21b23 60%);animation:openCourt 1.08s cubic-bezier(.66,0,.24,1) forwards}
+.serve{--duration:2s;position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden;background:linear-gradient(112deg,#090909 53%,#e21b23 53% 59%,#080808 59% 60%,#e21b23 60%);animation:openCourt var(--duration) cubic-bezier(.66,0,.24,1) forwards}
 .serve img,.court video{clip-path:circle(46.7%);aspect-ratio:1;height:auto}
-.serve img{width:min(60vw,45vh);position:absolute;top:50%;left:50%;animation:serve 1.08s cubic-bezier(.32,.68,.5,1) both}
-@keyframes openCourt{0%,52%{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}100%{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%);visibility:hidden}}
-@keyframes serve{from{transform:translate(-140%,95%) rotate(-115deg) scale(.3)}46%{transform:translate(-50%,-56%) rotate(0)}to{transform:translate(200%,-130%) rotate(138deg) scale(2.5)}}
+.serve img{width:min(60vw,45vh);position:absolute;top:50%;left:50%;animation:serve var(--duration) cubic-bezier(.32,.68,.5,1) both}
+@keyframes openCourt{0%,70%{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}100%{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%);visibility:hidden}}
+@keyframes serve{
+ from{transform:translate(-140%,95%) rotate(-115deg) scale(.3)}
+ 41%{transform:translate(-52%,-58%) rotate(-10deg)}
+ 69%{transform:translate(-48%,-50%) rotate(10deg) scale(1.08);animation-timing-function:cubic-bezier(.45,0,.6,1)}
+ to{transform:translate(200%,-130%) rotate(138deg) scale(2.5)}
+}
 body:has(:target) .serve,body:target .serve{display:none}
-h1 span{animation-delay:.64s}
-h1 span:nth-child(2){animation-delay:.72s}
-h1 span:last-child{animation-delay:.8s}
+h1 span{animation-delay:1.5s}
+h1 span:nth-child(2){animation-delay:1.58s}
+h1 span:last-child{animation-delay:1.66s}
+body:has(:target) h1 span,body:target h1 span{animation-delay:0s}
 .photos{transform-origin:70% 0}
 .ribbon svg{animation:turn 2.7s linear 1}
 @keyframes turn{to{transform:rotate(360deg)}}
