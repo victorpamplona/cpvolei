@@ -39,13 +39,14 @@ carousel(one('.hero'), all('.photos img'), (img,active,n)=>{
 carousel(one('.voices'),all('blockquote'),(quote,active)=>quote.hidden=!active);
 
 const categories=all('[data-cat]');
-categories.forEach((button,index)=>button.onclick=()=>{
+const planByCategory={Kids:0,Iniciantes:1,Feminino:2,Masculino:2,Misto:1};
+categories.forEach(button=>button.onclick=()=>{
   categories.forEach(other=>{
     const active=other===button;
     other.setAttribute('aria-pressed',active);
     document.getElementById(other.getAttribute('aria-controls')).hidden=!active;
   });
-  compare([0,1,2,2,1][index]);
+  compare(planByCategory[button.dataset.cat]);
 });
 
 const prices=[[159,179],[139,159],[179,199],[239,259],[309,329]];
@@ -111,7 +112,7 @@ function tick(now){
 function sync(){
   cancelAnimationFrame(frame);
   last=0;
-  play.textContent=playing?'Pausar':progress===1?'Jogar de novo':progress?'Continuar':'Iniciar';
+  play.textContent=playing?'Pausar':progress===1?'Reiniciar':progress?'Continuar':'Iniciar';
   if(!playing||!visible||document.hidden){ball.pause();return}
   ball.muted=true;
   ball.play().catch(()=>{}); // The poster follows the same path when video playback is restricted.
@@ -137,6 +138,7 @@ if('IntersectionObserver' in window){
 }else{visible=true;sync()}
 
 // Let the page scroll normally. Animate only the composited layers in view.
+const portrait=one('#coach figure');
 const photos=one('.photos'), hero=one('.hero'), floor=one('.surface'), stripe=one('.ribbon div');
 let pending=false;
 function onScroll(){
@@ -144,8 +146,14 @@ function onScroll(){
   pending=true;
   requestAnimationFrame(()=>{
     pending=false;
-    const top=hero.getBoundingClientRect().bottom, rect=court.getBoundingClientRect();
+    const top=hero.getBoundingClientRect().bottom, rect=court.getBoundingClientRect(), coach=portrait.getBoundingClientRect();
     const y=reduced.matches?0:Math.max(0,window.scrollY);
+    if(coach.top<innerHeight && coach.bottom>0){
+      const p=reduced.matches?1:Math.min(1,(innerHeight-coach.top)/Math.min(innerHeight*.72,coach.height));
+      portrait.style.setProperty('--expand',.5+.5*p);
+      portrait.style.setProperty('--shift',(1-p)*-28+'px');
+      portrait.style.setProperty('--drift',(1-p)*-95+'px');
+    }
     if(top>-150){
       photos.style.transform='translateY('+y*.14+'px) scale('+(1+y*.00011)+')';
       stripe.style.transform='translateX('+(-y*.46)+'px)';

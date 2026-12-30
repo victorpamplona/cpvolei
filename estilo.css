@@ -42,8 +42,7 @@ nav a:hover,footer a:not(.btn):hover{color:#ff444b}
 h1,h2,h3,.ribbon,figcaption{font:400 clamp(58px,6.1vw,104px)/1.06 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.015em}
 h1{font-size:clamp(92px,min(9.55vw,13.45svh),150px);line-height:1.155;letter-spacing:-.017em;margin-left:.045em}
 h1 span{display:block;width:max-content;transform:skew(-9deg);animation:enter .7s cubic-bezier(.22,.75,.25,1) backwards}
-h1 span:nth-child(2){animation-delay:.1s}
-h1 span:last-child{animation-delay:.18s;color:#f1212a}
+h1 span:last-child{color:#f1212a}
 @keyframes enter{from{transform:translateY(26px) skew(-9deg);opacity:0}}
 .copy p{color:#dedede;font-size:clamp(17px,1.35vw,21px);max-width:26em;margin:22px 0 28px;text-wrap:balance}
 .actions{gap:30px}
@@ -62,10 +61,8 @@ h1 span:last-child{animation-delay:.18s;color:#f1212a}
 .controls svg{width:19px}
 .ribbon{overflow:hidden;background:var(--red);font-size:20px;line-height:51px;letter-spacing:.01em}
 .ribbon div,.ribbon span{display:flex;align-items:center;width:max-content}
-.ribbon div{animation:roll 46s linear infinite}
 .ribbon span{transform:skew(-8deg)}
 .ribbon svg{margin:0 35px;stroke-width:1.35;transform:skew(8deg)}
-@keyframes roll{to{transform:translateX(-25%)}}
 .light{background:var(--paper);color:var(--ink)}
 .pad{padding-block:clamp(74px,8vw,140px)}
 em{color:var(--red);font-style:normal}
@@ -99,9 +96,10 @@ article .btn{min-height:46px}
 #planos .row:hover{color:#ff3941}
 .split{grid-template-columns: .88fr 1.12fr;gap:9%;align-items:center}
 figure{position:relative;max-width:500px;justify-self:center;width:90%;isolation:isolate}
-figure:before{position:absolute;content:"";background:var(--red);inset:9% 1% 5%;transform:skew(-10deg);z-index:-1}
-figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 64%;display:block;border-radius:9px}
-figcaption{position:absolute;right:-5%;bottom:6%;background:var(--ink);color:white;padding:10px 18px;font-size:26px;transform:rotate(-4deg) skew(-8deg)}
+figure:before{transform-origin:left bottom;scale:var(--expand,1) 1;position:absolute;content:"";background:var(--red);inset:9% 1% 5%;transform:skew(-10deg);z-index:-1}
+figure img{translate:0 var(--shift,0);width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 64%;display:block;border-radius:9px}
+figcaption{translate:var(--drift,0) 0;position:absolute;right:-5%;bottom:6%;background:var(--ink);color:white;padding:10px 18px;font-size:26px;transform:rotate(-4deg) skew(-8deg)}
+#coach{overflow:hidden}
 #coach p{font-size:clamp(16px,1.25vw,20px);margin:20px 0;max-width:53ch}
 .voices{background:#191919;position:relative}
 blockquote{font-size:clamp(23px,2.1vw,36px);font-weight:550;letter-spacing:-.03em;line-height:1.3}
@@ -256,12 +254,11 @@ footer .wrap{padding-bottom:28px}
 .serve img{width:min(60vw,45vh);position:absolute;top:50%;left:50%;animation:serve 1.08s cubic-bezier(.32,.68,.5,1) both}
 @keyframes openCourt{0%,52%{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}100%{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%);visibility:hidden}}
 @keyframes serve{from{transform:translate(-140%,95%) rotate(-115deg) scale(.3)}46%{transform:translate(-50%,-56%) rotate(0)}to{transform:translate(200%,-130%) rotate(138deg) scale(2.5)}}
-body:has(:target) .serve{display:none}
+body:has(:target) .serve,body:target .serve{display:none}
 h1 span{animation-delay:.64s}
 h1 span:nth-child(2){animation-delay:.72s}
 h1 span:last-child{animation-delay:.8s}
 .photos{transform-origin:70% 0}
-.ribbon div{animation:none}
 .ribbon svg{animation:turn 2.7s linear 1}
 @keyframes turn{to{transform:rotate(360deg)}}
 .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 25px}
@@ -326,6 +323,9 @@ h1 span:last-child{animation-delay:.8s}
  .categories button{grid-column:span 2;font-size:clamp(13px,3.65vw,16px);height:44px}
  .categories button:nth-child(n+4){grid-column:span 3}
  .group-info{font-size:13px;gap:12px}
+ #turmas .pair{gap:14px;margin-bottom:20px}
+ #turmas{padding-block:46px}
+ #turmas h2 em{white-space:nowrap}
  .group-info b{font-size:24px}
  .slot{grid-template-columns:1.05fr 1.2fr 42px;gap:1px 6px;padding:13px 0}
  .slot b,.inquire{grid-row:1/3}
@@ -335,9 +335,9 @@ h1 span:last-child{animation-delay:.8s}
  #quadra{background:radial-gradient(ellipse 83% 38% at 53% 45%,#aa0c15,#43060b 50%,transparent 96%),#100d0e}
  .rally{grid-template-columns:1fr;gap:0;padding-block:56px}
  .drill,.arena{display:contents}
- .drill h2{font-size:clamp(42px,10vw,64px)}
- .drill h2 br{display:none}
- .drill h2 em:before{content:' '}
+ .drill h2{letter-spacing:-.02em}
+ .drill .label{margin-bottom:13px}
+ .drill h2{font-size:clamp(44px,12vw,62px)}
  .court{grid-row:3;width:min(100%,420px);margin:5px auto 0}
  .playback{grid-row:4;margin:0;width:100%;font-size:13px}
  .phases{margin:14px 0}
